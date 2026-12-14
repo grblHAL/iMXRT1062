@@ -656,6 +656,8 @@ static bool irq_claim (irq_type_t irq, uint_fast8_t id, irq_callback_ptr handler
 // See the driver for SAMD21 for an example, relocation is done in the driver_init() function.
 // Also, if a MCU specific driver library is used this might have functions to programatically attach handlers.
 
+static void enable_irq (void);
+static void disable_irq (void);
 static void stepper_driver_isr (void);
 static void stepper_pulse_isr (void);
 static void stepper_pulse_isr_delayed (void);
