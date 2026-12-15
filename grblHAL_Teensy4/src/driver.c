@@ -1927,6 +1927,7 @@ FLASHMEM bool spindleConfig (spindle_ptrs_t *spindle)
 
         spindle_pwm.flags.invert_pwm = Off;
         spindle->set_state = spindleSetStateVariable;
+        spindle->set_state(spindle, (spindle_state_t){0}, 0.0f);
 
 #if PPI_ENABLE
         if(spindle_pwm.flags.laser_mode_disable) {
